@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-records-exporter"
+version = "0.1.0"
+description = "Export Codex and Claude Code local records into a unified analysis-ready parquet dataset."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "HansBug", email = "hansbug@buaa.edu.cn"},
+]
+dependencies = [
+  "pyarrow>=23.0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/HansBug/agent-records-exporter"
+Repository = "https://github.com/HansBug/agent-records-exporter"
+
+[project.scripts]
+agent-records-export = "agent_records_export.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
